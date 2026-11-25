@@ -104,7 +104,11 @@ contains
     allocate(input_components(lat,lev,lon,neural_network%num_inputs()))
     call random_number(input_components)
 
+#ifdef __GFORTRAN__
+    do concurrent(i=1:lat, k=1:lev, j=1:lon)
+#else
     do concurrent(i=1:lat, k=1:lev, j=1:lon) default(none) shared(random_inputs, input_components)
+#endif
       random_inputs(i,k,j) = tensor_t(input_components(i,k,j,:))
     end do
   end function
