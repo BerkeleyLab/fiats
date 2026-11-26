@@ -8,13 +8,14 @@ module activation_m
 
   private
   public :: activation_t
-  public :: gelu, relu, sigmoid, step, swish, tanh_
+  public :: gelu, identity, relu, sigmoid, step, swish, tanh_
 
   enum, bind(C)
-    enumerator :: gelu=1, relu, sigmoid, step, swish, tanh_
+    enumerator :: gelu=1, identity, relu, sigmoid, step, swish, tanh_
   end enum
 
-  character(len=*), parameter :: activation_name(*) =  [character(len("sigmoid")) :: "gelu", "relu", "sigmoid", "step", "swish", "tanh"]
+  character(len=*), parameter :: activation_name(*) =  &
+    [character(len("sigmoid")) :: "gelu", "identity", "relu", "sigmoid", "step", "swish", "tanh"]
 
   type activation_t
     private
