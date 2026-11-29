@@ -29,6 +29,8 @@ contains
       select case(name)
         case("gelu")
           activation%selection_ = gelu
+        case("identity")
+          activation%selection_ = identity
         case("relu")
           activation%selection_ = relu
         case("sigmoid")
@@ -48,6 +50,8 @@ contains
       select case(self%selection_)
         case(gelu)
           y = .5*x*(1. + erf(x/sqrt(2.)))
+        case(identity)
+          y = x
         case(relu) 
           y = max(0., x)
         case(sigmoid)
@@ -69,6 +73,8 @@ contains
       select case(self%selection_)
         case(gelu)
           y = .5D0*x*(1D0 + erf(x/sqrt(2D0)))
+        case(identity)
+          y = x
         case(relu) 
           y = max(0D0, x)
         case(sigmoid)
@@ -90,6 +96,8 @@ contains
       select case(self%selection_)
         case(gelu)
           dy_dx = .5*(1. + erf(x/sqrt(2.))) + x*exp(-x**2/2.)/sqrt(2*pi)
+        case(identity)
+          dy_dx = 1.
         case(relu) 
           dy_dx = merge(1., 0., x>0.)
         case(sigmoid)
@@ -111,6 +119,8 @@ contains
       select case(self%selection_)
         case(gelu)
           dy_dx = .5D0*(1D0 + erf(x/sqrt(2D0))) + x*exp(-x**2/2D0)/sqrt(2D0*pi_dp)
+        case(identity)
+          dy_dx = 1D0
         case(relu) 
           dy_dx = merge(1D0, 0D0, x>0D0)
         case(sigmoid)

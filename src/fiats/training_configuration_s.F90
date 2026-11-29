@@ -2,7 +2,7 @@
 ! Terms of use are as specified in LICENSE.txt
 submodule(training_configuration_m) training_configuration_s
   use double_precision_string_m, only : double_precision_string_t
-  use activation_m, only : activation_t, gelu, relu, sigmoid, swish
+  use activation_m, only : activation_t, gelu, relu, sigmoid, swish, identity
   implicit none
 
   character(len=*), parameter :: header="{", footer="}", separator = ","
@@ -130,6 +130,8 @@ contains
       select case(activation_name%string())
         case ("gelu")
           activation = activation_t(gelu)
+        case ("identity")
+          activation = activation_t(identity)
         case ("relu")
           activation = activation_t(relu)
         case ("sigmoid")
@@ -147,6 +149,8 @@ contains
       select case(activation_name%string())
         case ("gelu")
           activation = activation_t(gelu)
+        case ("identity")
+          activation = activation_t(identity)
         case ("relu")
           activation = activation_t(relu)
         case ("sigmoid")
